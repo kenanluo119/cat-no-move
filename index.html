@@ -40,6 +40,10 @@ font-family:"PingFang SC","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",s
 .act.sec{background:#ffe9d6;color:#7a4a2e;box-shadow:0 4px 0 #efc6a2;font-size:16px;padding:11px 20px}
 .act:active,.lv:active{transform:translateY(3px);box-shadow:none}
 button:focus-visible{outline:3px solid #4a2c1e;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lt{font:inherit;border:0;border-radius:16px;background:#ffe9d6;color:#4a2c1e;padding:8px 0 5px;box-shadow:0 3px 0 #f0c9a6;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.lt b{font-size:19px;font-weight:900;line-height:1.2}.lt span{font-size:10px;color:#ffb21f;letter-spacing:0}.lt span i{color:#ead7c6;font-style:normal}
+.lt.nx{background:#ff9f5a;color:#fff;box-shadow:0 3px 0 #d9763a}.lt.nx span i{color:#ffd9bd}.lt.lock{opacity:.5;cursor:default}.lt.lock b{font-size:14px;line-height:1.7}.lt:active{transform:translateY(3px);box-shadow:none}
 .tip{margin:12px 0 0;font-size:12px;color:#a88a78}
 @media (prefers-reduced-motion:reduce){.stars span{animation:none;transform:none}}
 </style>
@@ -120,6 +124,8 @@ grind(){if(!ac)return;const t=ac.currentTime;nzb(t,.16,260,.22,'lowpass');tn(70,
 boom(){if(!ac)return;const t=ac.currentTime;nzb(t,.9,300,.6,'lowpass');nzb(t,.25,1500,.25,'bandpass');tn(90,t,.8,'sine',.7,30);},
 crash(){if(!ac)return;const t=ac.currentTime;nzb(t,.5,3000,.3);for(let i=0;i<6;i++)tn(2400+Math.random()*2400,t+i*.03,.18,'triangle',.06);},
 bop(){if(!ac)return;const t=ac.currentTime;tn(320,t,.12,'sine',.12,560);},
+steps(){if(!ac)return;const t=ac.currentTime;for(let i=0;i<3;i++){tn(90,t+i*.22,.12,'sine',.35,55);nzb(t+i*.22,.06,400,.08,'lowpass');}},
+squish(){if(!ac)return;const t=ac.currentTime;tn(500,t,.3,'sine',.1,160);nzb(t,.2,800,.06,'bandpass');},
 toggle(){on=!on;try{localStorage.setItem('cnm-snd',on?'1':'0')}catch(_){}if(mg)mg.gain.setTargetAtTime(on?.9:0,ac.currentTime,.02);return on;}};
 })();
 
@@ -140,7 +146,27 @@ const LV=[
  {name:'千万别碰',sub:'炸弹掉下去，主人马上回头。',items:['orange','bomb','cup','bomb','duck'],pos:[[60,515],[110,572],[168,505],[252,572],[302,515]],time:14,type:[2.4,3.8],warn:.85,look:1,sip:.25},
  {name:'碎碎平安',sub:'玻璃杯摔碎会惊动主人。',items:['glass','pen','glass','donut','duck'],time:26,type:[2.4,3.8],warn:.85,look:1,sip:.3},
  {name:'大杂烩',sub:'什么都有，小心炸弹。',items:['pen','bomb','ice','cactus','yarn'],pos:[[40,515],[88,572],[138,512],[232,505],[318,512]],time:25,type:[2.2,3.6],warn:.8,look:1,phone:.35,fake:.25},
- {name:'超警觉主人',sub:'回头又快又勤，还会连看两次。',items:['pen','bomb','glass','ice','cactus','yarn'],pos:[[36,515],[84,572],[134,512],[198,508],[260,505],[323,512]],time:40,type:[1.9,3.2],warn:.72,look:.95,twice:.35,fake:.15},
+ {name:'超警觉主人',sub:'回头又快又勤，还会连看两次。',items:['pen','bomb','glass','ice','cactus','yarn'],pos:[[36,515],[84,572],[134,512],[198,508],[260,505],[323,512]],time:44,type:[1.9,3.2],warn:.72,look:.95,twice:.35,fake:.15},
+ {name:'冰淇淋',sub:'冰淇淋会慢慢化掉，先推它。',items:['pen','icecream','cup','orange'],melt:13,time:23,type:[2.4,4],warn:.9,look:1,sip:.25},
+ {name:'快化了',sub:'两个冰淇淋，时间更紧。',items:['icecream','donut','icecream','duck'],melt:15,time:23,type:[2.4,3.8],warn:.85,look:1,phone:.3,fake:.2},
+ {name:'冰火两重天',sub:'又滑又化又重。',items:['ice','icecream','cactus','icecream','pen'],melt:17,time:32,type:[2.4,3.8],warn:.85,look:1,sip:.25},
+ {name:'小老鼠',sub:'玩具老鼠会自己乱跑。',items:['mouse','orange','cup','duck'],time:25,type:[2.4,4],warn:.9,look:1},
+ {name:'抓不住',sub:'两只老鼠一起跑。',items:['mouse','pen','mouse','donut'],time:30,type:[2.3,3.8],warn:.85,look:1,fake:.25},
+ {name:'老鼠和炸弹',sub:'别让东西碰到炸弹。',items:['orange','bomb','mouse','cup'],pos:[[60,515],[110,572],[215,505],[305,515]],time:16,type:[2.3,3.8],warn:.85,look:1,sip:.25},
+ {name:'猫薄荷',sub:'点一下猫薄荷，猫会推得飞快。',items:['catnip','pen','cactus','cup','duck'],time:28,type:[2.2,3.6],warn:.85,look:1},
+ {name:'嗨起来',sub:'趁猫薄荷有效，推重的。',items:['catnip','cactus','cactus','yarn'],time:30,type:[2.2,3.6],warn:.82,look:1,twice:.2},
+ {name:'冲冲冲',sub:'六件东西，冲就对了。',items:['catnip','glass','ice','glass','donut','pen'],time:25,type:[2.2,3.6],warn:.82,look:1,sip:.3},
+ {name:'出门倒水',sub:'主人会起身离开一会儿。',items:['pen','orange','cup','duck','donut'],time:26,type:[2.2,3.6],warn:.82,look:1,away:.45},
+ {name:'戴耳机',sub:'他戴着耳机，玻璃摔碎也听不见。',items:['glass','glass','pen','glass','cup'],phones:1,time:28,type:[2.2,3.4],warn:.8,look:1,away:.3},
+ {name:'他回来了',sub:'化的、跑的、碎的都有。',items:['icecream','mouse','glass','orange','cup'],melt:14,time:29,type:[2.2,3.4],warn:.8,look:1,away:.4,fake:.2},
+ {name:'杂货铺',sub:'桌边有炸弹。',items:['pen','bomb','ice','duck','yarn'],pos:[[50,515],[100,572],[170,512],[245,515],[318,512]],time:19,type:[2.2,3.4],warn:.8,look:1,phone:.3},
+ {name:'两颗炸弹',sub:'一左一右，小心按的位置。',items:['pen','bomb','cup','donut','bomb','duck'],pos:[[40,515],[90,572],[160,505],[230,515],[280,572],[330,515]],time:23,type:[2.2,3.4],warn:.8,look:1,fake:.2},
+ {name:'融化危机',sub:'三个冰淇淋一起化。',items:['icecream','icecream','icecream','cactus'],melt:20,time:40,type:[2.1,3.4],warn:.8,look:1,twice:.2},
+ {name:'鼠鼠快跑',sub:'猫薄荷配老鼠。',items:['mouse','mouse','catnip','yarn','cup'],time:21,type:[2.1,3.3],warn:.78,look:1,away:.25},
+ {name:'全都要',sub:'什么都有一点。',items:['catnip','icecream','bomb','glass','mouse','cactus'],pos:[[40,500],[95,512],[145,572],[205,512],[265,505],[322,505]],melt:15,time:32,type:[2.1,3.3],warn:.78,look:1,away:.3,phones:1},
+ {name:'不眨眼',sub:'主人几乎一直盯着。',items:['pen','orange','cup','duck','donut','glass'],time:36,type:[1.6,2.8],warn:.68,look:.95,twice:.35,fake:.2},
+ {name:'雷区',sub:'两颗炸弹守着桌边。',items:['orange','bomb','cup','ice','bomb','duck'],pos:[[40,515],[90,572],[155,505],[215,512],[265,572],[318,515]],time:21,type:[1.9,3.1],warn:.72,look:.95,phone:.25,fake:.2},
+ {name:'终极挑战',sub:'主人的所有招数都会用上。',items:['mouse','catnip','icecream','glass','cactus','bomb'],pos:[[40,505],[95,500],[150,512],[205,512],[258,505],[308,572]],melt:15,time:35,type:[1.8,3],warn:.66,look:.95,twice:.3,fake:.2,away:.25},
 ];
 const IT={
  pen:{h:28,b:28,sp:1.15,wid:7.5,r:9},
@@ -153,6 +179,9 @@ const IT={
  yarn:{h:21,b:20,sp:1,roll:20,ball:1,r:20},
  bomb:{h:32,b:20,sp:1,roll:20,bomb:1,r:20},
  glass:{h:24,b:22,sp:1,wid:16,loud:1,r:16},
+ icecream:{h:32,b:22,sp:1,wid:15,r:17,melt:1},
+ mouse:{h:16,b:14,sp:1.05,wid:20,r:18,mouse:1},
+ catnip:{h:18,b:16,sp:1,wid:14,r:15,bonus:1},
 };
 // 第一次出现时的提示（说过一次就不再说）
 const HINTS={
@@ -161,6 +190,11 @@ const HINTS={
  yarn:'我是毛线球，一碰就乱滚！',
  bombEdge:'我是炸弹，就在桌边，一碰就掉！推我旁边的东西时，按住它离我远的那一边。',
  glass:'我摔碎会很响，主人听到就会回头。',
+ icecream:'我会慢慢化掉，化了就推不下去了，先推我！',
+ mouse:'我是玩具老鼠，会自己乱跑，按住我才会停。',
+ catnip:'我是猫薄荷！点我一下，猫会推得飞快。',
+ away:'他会起身离开，回来前会先听到脚步声。',
+ phones:'他戴着耳机，玻璃摔碎也听不见。',
  sip:'他喝咖啡的时候不会回头。',
  phone:'他打电话的时候最安全。',
  fake:'小心，他有时只是假装要回头。',
@@ -176,7 +210,7 @@ function fit(){dpr=Math.min(3,window.devicePixelRatio||1);const w=cv.clientWidth
  VX0=-ox/S;VX1=(w-ox)/S;VY0=-oy/S;VY1=(h-oy)/S;}
 addEventListener('resize',fit);
 
-let phewT=0,slowT=0,slowMax=1,fx=180,fy=EDGE,grabOff=0,flash=0,strain=0,lv=0,st='menu',items=[],hold=null,e=0,time=0,fallN=0,owner,cat,happy=0,parts=[],shake=0,arrived=0,t=0,last=0,endT=0,winT=0,combo=0,lastFall=-9,lostCaught=false,scr=0;
+let boost=0,phewT=0,slowT=0,slowMax=1,fx=180,fy=EDGE,grabOff=0,flash=0,strain=0,lv=0,st='menu',items=[],hold=null,e=0,time=0,fallN=0,owner,cat,happy=0,parts=[],shake=0,arrived=0,t=0,last=0,endT=0,winT=0,combo=0,lastFall=-9,lostCaught=false,scr=0;
 let seen=[];try{seen=JSON.parse(localStorage.getItem('cnm-seen')||'[]')||[]}catch(_){}
 let intro=[],introI=0;
 let prog=LV.map(()=>0),rec=LV.map(()=>({n:0,tm:0}));
@@ -188,7 +222,7 @@ function finish(){const N=targets().length,n=fallN,stars=n>=N?3:Math.floor(3*n/N
  let isNew=false;if(n>R.n||(n===N&&n>0&&(R.tm===0||used<R.tm))){isNew=n>0;R.n=Math.max(R.n,n);if(n===N&&(R.tm===0||used<R.tm))R.tm=used;}
  prog[lv]=Math.max(prog[lv],stars);saveProg();result={stars,isNew,used,n,N};}
 const unlocked=i=>i===0||prog[i-1]>0;
-const recTxt=i=>{const R=rec[i];if(!R.n)return'';return R.tm?'全清 '+R.tm+'秒':R.n+'/'+LV[i].items.filter(k=>!IT[k].bomb).length+' 件';};
+const recTxt=i=>{const R=rec[i];if(!R.n)return'';return R.tm?'全清 '+R.tm+'秒':R.n+'/'+LV[i].items.filter(k=>!IT[k].bomb&&!IT[k].bonus).length+' 件';};
 
 // ===================== 画图小工具 =====================
 function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r);}
@@ -236,12 +270,13 @@ function buildBG(){
 // ===================== 关卡流程 =====================
 function reset(i){
  lv=i;const L=LV[i],n=L.items.length,m=n<=3?60:n===4?48:n===5?40:34;clearTimeout(endT);
- items=L.items.map((k,j)=>({k,x:L.pos?L.pos[j][0]:m+j*((W-2*m)/(n-1)),y:L.pos?L.pos[j][1]:515+[0,-12,6,-8,10,-4][j],fell:0,vx:0,vy:0,y0:L.pos?L.pos[j][1]:515,rot:0,vr:0,land:0,ground:0,yell:0,landT:-9}));
+ items=L.items.map((k,j)=>({k,x:L.pos?L.pos[j][0]:m+j*((W-2*m)/(n-1)),y:L.pos?L.pos[j][1]:515+[0,-12,6,-8,10,-4][j],fell:0,vx:0,vy:0,y0:L.pos?L.pos[j][1]:515,rot:0,vr:0,land:0,ground:0,yell:0,landT:-9,mt:L.melt||0}));
+ boost=0;
  hold=null;e=0;time=L.time;fallN=0;happy=0;parts=[];shake=0;arrived=0;winT=0;combo=0;lastFall=-9;lostCaught=false;
  cat={x:180,y:400,moving:0,lean:0,puff:0,flat:0};
  owner={m:'type',c:L.first||rnd(3.2,4.6),look:0,shrug:0,sipA:0,phA:0,fakeT:0,cool:1,wasFake:0,twice:0,quick:0};
 }
-const targets=()=>items.filter(o=>!IT[o.k].bomb);
+const targets=()=>items.filter(o=>!IT[o.k].bomb&&!IT[o.k].bonus);
 function startLv(i){reset(i);ov.hidden=true;A.init();
  const L=LV[i];intro=[];introI=0;
  for(const k of Object.keys(HINTS)){if(seen.includes(k))continue;
@@ -253,7 +288,7 @@ function go(){st='play';A.begin();
  parts.push({kind:'big',x:180,y:262,vx:0,vy:0,g:0,life:1.6,max:1.6,txt:'第'+(lv+1)+'关',sub:LV[lv].name,c:'#ff8a4c',size:46});}
 function nextIntro(){const h=intro[introI];if(h&&!seen.includes(h.k)){seen.push(h.k);try{localStorage.setItem('cnm-seen',JSON.stringify(seen))}catch(_){}}
  introI++;A.grab();if(introI>=intro.length)go();}
-function setO(m,c){const o=owner;o.m=m;o.c=c;A.mode(m==='warn'?'warn':m==='look'?'look':'type');
+function setO(m,c){const o=owner;o.m=m;o.c=c;o.c0=c;A.mode(m==='warn'||m==='back'?'warn':m==='look'?'look':'type');if(m==='away'||m==='back')A.steps();
  if(m==='look')A.huh();if(m==='sip')A.sip();if(m==='phone')A.ring();}
 function ownerNext(){
  const L=LV[lv],o=owner;
@@ -262,9 +297,12 @@ function ownerNext(){
   const r=Math.random();
   if(L.sip&&o.cool<=0&&r<L.sip){setO('sip',2.3);o.cool=2;return;}
   if(L.phone&&o.cool<=0&&r<L.phone){setO('phone',rnd(3,4.5));o.cool=2;return;}
+  if(L.away&&o.cool<=0&&r<L.away){setO('away',rnd(3.5,5.5));o.cool=2;return;}
   o.cool--;setO('warn',L.warn);return;
  }
  if(o.m==='sip'||o.m==='phone'){setO('type',rnd(1.2,2.2));return;}
+ if(o.m==='away'){o.held=0;setO('back',L.warn*1.15);return;}
+ if(o.m==='back'){const nm=o.held&&!hold;o.held=0;setO('look',L.look);o.look=1;if(nm)nearMiss();return;}
  if(o.m==='warn'){
   if(L.fake&&!o.wasFake&&Math.random()<L.fake){o.held=0;o.wasFake=1;o.fakeT=1.3;setO('type',rnd(L.type[0],L.type[1]));return;}
   o.wasFake=0;const nm=o.held&&!hold;o.held=0;setO('look',L.look);if(nm)nearMiss();return;
@@ -278,14 +316,15 @@ function nearMiss(){A.phew();
  const first=!seen.includes('near');if(first){seen.push('near');try{localStorage.setItem('cnm-seen',JSON.stringify(seen))}catch(_){}}
  parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:first?2.2:1.2,max:first?2.2:1.2,txt:'好险！',c:'#55b98a',size:42,sub:first?'他一停手、耸肩，就赶紧松手':''});
  parts.push({kind:'text',x:cat.x+46,y:cat.y-96,vx:0,vy:-20,g:0,life:1.2,max:1.2,txt:'呼…',size:18,c:'#fff'});phewT=1.2;}
-function lose(kind){if(st!=='play')return;st='lose';const c=kind!=='time';lostCaught=c;if(kind!=='caught')hold=null;
+function checkLeft(){if(st==='play'&&!targets().some(o=>!o.fell)&&fallN<targets().length)lose('melt');}
+function lose(kind){if(st!=='play')return;st='lose';const c=kind==='caught'||kind==='boom';lostCaught=c;if(kind!=='caught')hold=null;
  for(const o of items){if(!o.fell){o.vx=0;o.vy=0;}}
  A.end('lose',c);if(c)A.hey();finish();
  endT=setTimeout(()=>showResult(kind),kind==='boom'?1700:c?1400:1000);}
 function win(){st='win';winT=0;hold=null;for(const o of items){o.vx=o.fell?o.vx:0;if(!o.fell)o.vy=0;}happy=2;A.end('win',false);finish();
  endT=setTimeout(()=>showResult('win'),3500);}
 function fall(o){
- const d=IT[o.k];if(d.bomb){boom(o);return;}o.fell=1;o.vy=60;o.vx=d.roll?(o.x<180?-1:1)*rnd(50,110):rnd(-30,30);o.vr=rnd(-6,6);
+ const d=IT[o.k];if(d.bomb){boom(o);return;}if(d.bonus){o.fell=1;o.vy=60;o.vx=0;o.vr=rnd(-4,4);return;}o.fell=1;o.vy=60;o.vx=d.roll?(o.x<180?-1:1)*rnd(50,110):rnd(-30,30);o.vr=rnd(-6,6);
  fallN++;happy=1.4;shake=.22;A.fall(fallN-1);slowMax=slowT=fallN===1?.5:.28;fx=o.x;fy=EDGE;
  if(d.heavy){shake=.45;A.combo(3);for(let i=0;i<14;i++){const a=rnd(0,6.28),v=rnd(120,260);parts.push({kind:'star',x:o.x,y:EDGE,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,g:400,life:rnd(.8,1.2),max:1.2,r:rnd(7,12),c:['#ffd23f','#7fd9b8'][i%2]});}}
  for(let i=0;i<10;i++){const a=rnd(0,6.28),v=rnd(60,170);parts.push({kind:'star',x:o.x,y:EDGE,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,g:350,life:rnd(.6,1),max:1,r:rnd(5,9),c:'#ffd23f'});}
@@ -294,7 +333,7 @@ function fall(o){
  if(t-lastFall<3.5)combo++;else combo=1;lastFall=t;
  if(combo>=2){parts.push({kind:'big',x:180,y:330,vx:0,vy:0,g:0,life:1.1,max:1.1,txt:'连击 ×'+combo+'！',c:'#ff6f9c',size:34});A.combo(combo);}
  if(rec[lv].n>0&&fallN===rec[lv].n+1&&fallN<targets().length)parts.push({kind:'big',x:180,y:200,vx:0,vy:0,g:0,life:1.2,max:1.2,txt:'新纪录！',c:'#7fbfff',size:30});
- if(fallN>=targets().length)win();
+ if(fallN>=targets().length)win();else checkLeft();
 }
 function boom(o){
  o.fell=1;o.gone=1;hold=null;shake=.7;A.boom();flash=1;
@@ -331,7 +370,7 @@ function update(dt){
  if(st==='intro'){tx=180;ty=400;}
  const mv=Math.hypot(tx-cat.x,ty-cat.y);
  if(st!=='lose'){cat.x+=(tx-cat.x)*k(12);cat.y+=(ty-cat.y)*k(12);}
- cat.moving=mv>6&&st==='play';arrived=mv<(hold&&IT[hold.k].ball?18:5);
+ cat.moving=mv>6&&st==='play';arrived=mv<(hold&&(IT[hold.k].ball||IT[hold.k].mouse)?18:5);
  e=(hold&&(arrived||hold.fell||st!=='play'))?Math.min(1,e+dt*9):Math.max(0,e-dt*20);
  const pushing=hold&&arrived&&!hold.fell&&st==='play';strain=Math.max(0,strain-dt*6);
  for(const it of items)if(it!==hold||!pushing){it.pt=0;it.yt=0;}
@@ -344,18 +383,26 @@ function update(dt){
   else{
    o.c-=dt;if(o.m==='type'&&o.fakeT<=0)A.typing(dt);
    if(LV[lv].script==='near'&&!o.scripted&&pushing&&hold.y-hold.y0>14&&o.m==='type'){o.scripted=1;o.fakeT=0;setO('warn',1.15);}
-   if(o.m==='warn'&&hold)o.held=1;
+   if((o.m==='warn'||o.m==='back')&&hold)o.held=1;
    if(o.c<=0)ownerNext();
+   boost=Math.max(0,boost-dt);
+   if(hold&&!hold.fell&&IT[hold.k].bonus&&arrived&&o.m!=='look'){const c=hold;c.fell=1;c.gone=1;hold=null;boost=6;happy=1;A.combo(4);
+    parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:1.3,max:1.3,txt:'猫薄荷！',c:'#58c46e',size:38,sub:'6 秒内推得飞快'});
+    for(let i=0;i<14;i++){const a=rnd(0,6.28),v=rnd(60,160);parts.push({kind:'star',x:cat.x,y:cat.y-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,life:.8,max:.8,r:rnd(4,8),c:'#7fe08f'});}}
+   for(const it of items)if(!it.fell&&IT[it.k].melt){it.mt-=dt;if(it.mt<=0){it.fell=1;it.gone=1;it.melted=1;if(hold===it)hold=null;A.squish();
+    parts.push({kind:'text',x:it.x,y:it.y-30,vx:0,vy:-25,g:0,life:1,max:1,txt:'化了…',size:16,c:'#ffd6e4'});checkLeft();}}
    if(o.m==='look'&&hold)lose('caught');
-   else if(pushing&&e>=1){const d=IT[hold.k];
+   else if(pushing&&hold&&!hold.fell&&e>=1){const d=IT[hold.k];
     if(d.heavy){hold.pt=(hold.pt||0)+dt;strain=1;
-     if(hold.pt>d.heavy){const pulse=Math.max(0,Math.sin(hold.pt*9));hold.y+=BASE*d.sp*dt*(.25+1.5*pulse);
+     if(boost>0)hold.pt+=dt*.6;
+     if(hold.pt>d.heavy){const pulse=Math.max(0,Math.sin(hold.pt*9));hold.y+=BASE*d.sp*dt*(.25+1.5*pulse)*(boost>0?1.7:1);
       if(pulse>.95&&!hold.sh){hold.sh=1;A.grind();for(let i=0;i<3;i++)parts.push({kind:'dust',x:hold.x+rnd(-16,16),y:hold.y+24,vx:rnd(-30,30),vy:rnd(-30,-8),g:0,life:.4,max:.4,r:rnd(3,5)});}
       if(pulse<.3)hold.sh=0;}
      if(hold.pt-(hold.yt||0)>1.1){hold.yt=hold.pt;parts.push({kind:'text',x:cat.x+rnd(-20,20),y:cat.y-118,vx:0,vy:-30,g:0,life:.9,max:.9,txt:['嘿咻！','好重…','唔——'][Math.floor(Math.random()*3)],size:17,c:'#fff'});}
-    }else if(d.ball){hold.kt=(hold.kt||0)-dt;if(hold.kt<=0){hold.kt=.34;hold.vy+=rnd(20,36);hold.vx+=rnd(-85,85);A.bop();}}
-    else if(d.ice){hold.vy=Math.min(BASE*d.sp,hold.vy+BASE*4*dt);}
-    else hold.y+=BASE*d.sp*(LV[lv].spd||1)*dt;}
+    }else if(d.ball){hold.kt=(hold.kt||0)-dt;if(hold.kt<=0){hold.kt=boost>0?.2:.34;hold.vy+=rnd(20,36);hold.vx+=rnd(-85,85);A.bop();}}
+    else if(d.ice){const bm=boost>0?1.7:1;hold.vy=Math.min(BASE*d.sp*bm,hold.vy+BASE*4*bm*dt);}
+    else if(d.bonus){}
+    else hold.y+=BASE*d.sp*(LV[lv].spd||1)*(boost>0?1.8:1)*dt;}
   }
  }
  if(st==='win'){const w0=winT;winT+=dt;happy=winT<1.4?2:0;
@@ -368,7 +415,9 @@ function update(dt){
  const live=items.filter(o=>!o.fell);
  for(const it of live){const d=IT[it.k];
   if(st!=='play'){it.vx=0;it.vy=0;continue;}
-  const fr=d.ball?.4:d.bomb?.35:d.ice?.2:.0004,f=Math.pow(fr,dt);
+  if(d.mouse){if(it===hold&&arrived){it.vx=0;it.vy=0;}else{it.wt=(it.wt||0)-dt;if(it.wt<=0){it.wt=rnd(.5,1.1);const a=rnd(0,6.28);it.vx=Math.cos(a)*50;it.vy=Math.sin(a)*34;}}
+   if(it!==hold&&it.y>540){it.y=540;it.vy=-Math.abs(it.vy);}if(Math.abs(it.vx)>3)it.flip=it.vx<0;}
+  const fr=d.mouse?.6:d.ball?.4:d.bomb?.35:d.ice?.2:.0004,f=Math.pow(fr,dt);
   it.x+=it.vx*dt;it.y+=it.vy*dt;it.vx*=f;it.vy*=f;
   if(d.ball)it.rot+=(it.vx+it.vy*.6)/d.r*dt;
   if(it.y<470){it.y=470;it.vy=Math.abs(it.vy)*.5;}
@@ -377,11 +426,11 @@ function update(dt){
  }
  for(let i=0;i<live.length;i++)for(let j=i+1;j<live.length;j++){
   const a=live[i],b=live[j],ra=IT[a.k].r,rb=IT[b.k].r,dx=b.x-a.x,dy=b.y-a.y,dd=Math.hypot(dx,dy)||1,ov=ra+rb-dd;
-  if(ov>0){const nx=dx/dd,ny=dy/dd,ma=a===hold?1e6:IT[a.k].m||1,mb=b===hold?1e6:IT[b.k].m||1,wa=mb/(ma+mb),wb=ma/(ma+mb);
+  if(ov>0){const nx=dx/dd,ny=dy/dd,ma=a===hold||(IT[a.k].bomb&&IT[b.k].mouse)?1e6:IT[a.k].m||1,mb=b===hold||(IT[b.k].bomb&&IT[a.k].mouse)?1e6:IT[b.k].m||1,wa=mb/(ma+mb),wb=ma/(ma+mb);
    a.x-=nx*ov*wa;a.y-=ny*ov*wa;b.x+=nx*ov*wb;b.y+=ny*ov*wb;
    const rv=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
    if(rv<0){const jj=-(1.6)*rv/(1/ma+1/mb);a.vx-=jj*nx/ma;a.vy-=jj*ny/ma;b.vx+=jj*nx/mb;b.vy+=jj*ny/mb;if(-rv>40)A.bop();}}}
- if(st==='play'&&e>.5){const q=1-Math.pow(1-e,2);
+ if(st==='play'&&e>.5&&hold&&arrived){const q=1-Math.pow(1-e,2);
   for(const sd of[-1,1]){const px=cat.x+sd*(PAWX-4*q),py=cat.y+PAWY+34*q;
    for(const it of live){if(it===hold)continue;const rr_=20+IT[it.k].r,dx=it.x-px,dy=it.y-py,dd=Math.hypot(dx,dy)||1;
     if(dd<rr_){const nx=dx/dd,ny=dy/dd,ov=rr_-dd,mm=IT[it.k].m||1;it.x+=nx*ov;it.y+=ny*ov;it.vx+=nx*70/mm;it.vy+=Math.max(.35,ny)*70/mm;if(!it.bumpT||t-it.bumpT>.4){it.bumpT=t;A.bop();}}}}}
@@ -395,7 +444,7 @@ function update(dt){
     if(!it.land){it.land=1;it.landT=t;
      if(d.loud){it.broken=1;A.crash();shake=.3;for(let i=0;i<12;i++)parts.push({kind:'conf',x:it.x+rnd(-10,10),y:REST,vx:rnd(-140,140),vy:rnd(-260,-80),g:900,life:.9,max:.9,r:rnd(3,6),c:['#cfefff','#a6dcff','#ffffff'][i%3]});
       parts.push({kind:'text',x:it.x,y:REST-40,vx:0,vy:-40,g:0,life:.9,max:.9,txt:'哐啷！',c:'#cfefff',size:22});
-      if(st==='play'&&['type','sip','phone'].includes(owner.m)){owner.fakeT=0;owner.wasFake=1;owner.quick=0;setO('warn',.6);}}
+      if(st==='play'&&!LV[lv].phones){if(['type','sip','phone'].includes(owner.m)){owner.fakeT=0;owner.wasFake=1;owner.quick=0;setO('warn',.6);}else if(owner.m==='away'){owner.held=0;setO('back',.6);}}}
      else A.thud();
      if(d.heavy){A.thud();shake=.35;}shake=Math.max(shake,.15);
      for(let i=0;i<6;i++)parts.push({kind:'dust',x:it.x,y:REST+14,vx:rnd(-80,80),vy:rnd(-45,-10),g:0,life:.5,max:.5,r:rnd(5,9)});
@@ -452,7 +501,7 @@ function catPaws(ext){
   el(s*PAWX,PAWY,20,21.6,'#f6f1ee');line([s*PAWX,PAWY-8,px,py],'#f6f1ee',30);catPaw(px,py,1);}
 }
 function catMood(){if(st==='win')return winT<1.4?'happy':'normal';if(st==='lose')return lostCaught?'scared':'sad';if(happy>0)return'happy';
- if(owner.m==='look'||owner.m==='warn')return'alert';if(hold&&arrived&&!hold.fell)return'push';return'normal';}
+ if(owner.m==='look'||owner.m==='warn'||owner.m==='back')return'alert';if(hold&&arrived&&!hold.fell)return'push';return'normal';}
 function hopY(){if(st==='lose')return 0;return happy>0?-Math.abs(Math.sin(t*11))*14*Math.min(1,happy):(cat.moving?-Math.abs(Math.sin(t*26))*4:0);}
 function catXform(){
  g.translate(cat.x+(st==='lose'&&lostCaught?Math.sin(t*60)*.8:0)+strain*Math.sin(t*70)*1.3,cat.y+hopY()+strain*Math.abs(Math.sin(t*9))*2);
@@ -467,6 +516,7 @@ function drawCat(){
  const idle=m==='normal'&&!cat.moving;catFig(m,{phew:phewT>0,tilt:idle?Math.sin(t*1.1)*.035:0,lean:cat.lean,puff:cat.puff,flat:cat.flat,wag:frozen?0:Math.sin(t*(cat.lean>.5?16:fast?10:2.2))*10,blink:m==='normal'&&(t%3.6)<.13,gaze:hold?1:-1});
  g.restore();
 }
+function drawBoost(){if(boost<=0)return;for(let i=0;i<5;i++){const a=t*4+i*1.256;star(cat.x+Math.cos(a)*66,cat.y-28+Math.sin(a)*48,5,'#7fe08f',t*6+i);}}
 function drawPaws(){if(st==='win')return;g.save();catXform();catPaws(e);g.restore();}
 
 // ===================== 物品 =====================
@@ -540,6 +590,25 @@ function itemShape(k,f){
   g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2;g.beginPath();g.moveTo(-16,-22);g.lineTo(-12,22);g.lineTo(12,22);g.lineTo(16,-22);g.stroke();
   el(0,-22,16,3.5,'rgba(255,255,255,.6)');g.fillStyle='rgba(255,255,255,.7)';rr(-11,-16,3,26,1.5);g.fill();
   face(0,7,.8,f);
+ }else if(k==='icecream'){
+  const fr_=Math.max(0,Math.min(1,(arguments[2]===undefined?1:arguments[2])));
+  g.fillStyle='#e9b46b';g.beginPath();g.moveTo(-13,-6);g.lineTo(13,-6);g.lineTo(0,24);g.closePath();g.fill();
+  g.strokeStyle='rgba(160,100,40,.45)';g.lineWidth=1.4;for(const x of[-6,0,6]){g.beginPath();g.moveTo(x-6,-6);g.lineTo(x+6,10);g.stroke();g.beginPath();g.moveTo(x+6,-6);g.lineTo(x-6,10);g.stroke();}
+  const r=9+8*fr_;g.fillStyle='#ffb3cc';g.beginPath();g.arc(0,-10,r,Math.PI,0);g.lineTo(r,-6);
+  for(let i=0;i<=4;i++)g.lineTo(r-i*r/2,-6+(i%2?5:2));g.closePath();g.fill();
+  if(fr_<.85){g.fillStyle='#ffb3cc';rr(r-5,-6,4,6+12*(1-fr_),2);g.fill();}
+  ci(-4,-15,3,'rgba(255,255,255,.6)');ci(4,-22+(1-fr_)*8,3.2,'#ff5a7a');
+  face(0,-9,.7,fr_<.35&&f==='calm'?'scared':f);
+ }else if(k==='mouse'){
+  g.strokeStyle='#ff9fb5';g.lineWidth=2.4;g.beginPath();g.moveTo(16,4);g.quadraticCurveTo(28,0,26,-10);g.stroke();
+  el(2,2,19,13,'#b9bcc8');el(-12,-8,6,6,'#b9bcc8');el(-12,-8,3.6,3.6,'#ff9fb5');el(-2,-11,6,6,'#b9bcc8');el(-2,-11,3.6,3.6,'#ff9fb5');
+  ci(-17,3,2.6,'#ff7f93');g.fillStyle='#e0b040';rr(10,-16,3,8,1.5);g.fill();rr(5,-19,13,4,2);g.fill();
+  face(-6,1,.6,f,true);
+ }else if(k==='catnip'){
+  g.fillStyle='#c9e6a8';rr(-13,-12,26,26,8);g.fill();g.fillStyle='#a5d47a';rr(-13,-12,26,7,4);g.fill();
+  g.strokeStyle='#7aa85a';g.lineWidth=2;g.beginPath();g.moveTo(-8,-12);g.quadraticCurveTo(0,-17,8,-12);g.stroke();
+  g.save();g.translate(0,3);g.rotate(-.4);el(0,0,8,4.5,'#58b05e');g.restore();line([-5,7,5,-1],'#3f8f45',1.4);
+  star(9,-15,4+Math.sin(t*6),'#fff27a',t*3);
  }else if(k==='duck'){
   g.fillStyle='#ffd84a';g.beginPath();g.moveTo(16,4);g.lineTo(26,-6);g.lineTo(22,10);g.closePath();g.fill();
   el(3,8,21,14,'#ffd84a');el(10,7,9,6,'#ffc72e');ci(-6,-9,12.5,'#ffd84a');
@@ -554,11 +623,12 @@ function itemFace(o){
  return'calm';
 }
 function drawItem(o){
+ if(o.melted){el(o.x,o.y+14,22,6,'rgba(255,170,200,.7)');el(o.x+6,o.y+12,8,3,'rgba(255,255,255,.5)');g.fillStyle='#e9b46b';g.save();g.translate(o.x-4,o.y+10);g.rotate(1.2);g.beginPath();g.moveTo(-8,-4);g.lineTo(8,-4);g.lineTo(0,14);g.closePath();g.fill();g.restore();return;}
  if(o.gone)return;
  if(o.broken){el(o.x,REST+16,30,6,'rgba(120,200,255,.45)');for(const[dx,dy,a]of[[-14,8,.4],[6,10,-.8],[18,6,1.2],[-4,2,2]]){g.save();g.translate(o.x+dx,REST+dy);g.rotate(a);g.fillStyle='rgba(220,244,255,.9)';g.beginPath();g.moveTo(-5,3);g.lineTo(0,-6);g.lineTo(5,3);g.closePath();g.fill();g.restore();}face(o.x,REST+2,.7,'dizzy');return;}
  const d=IT[o.k];g.save();
  const wob=!o.fell&&IT[o.k].heavy&&o.pt>0?Math.sin(t*9)*.06:0;
- g.translate(o.x+(!o.fell&&o.y>EDGE-28?Math.sin(t*50)*1.3:0),o.y);g.rotate(o.rot+wob);itemShape(o.k,itemFace(o));g.restore();
+ g.translate(o.x+(!o.fell&&o.y>EDGE-28?Math.sin(t*50)*1.3:0),o.y);g.rotate(o.rot+wob);if(o.flip)g.scale(-1,1);itemShape(o.k,itemFace(o),IT[o.k].melt?o.mt/(LV[lv].melt||1):1);g.restore();
  if(o.k==='yarn')face(o.x,o.y+2,.8,itemFace(o));
 
  if(o.ground&&t-o.landT<2.6)for(let i=0;i<3;i++){const a=t*4+i*2.1;star(o.x+Math.cos(a)*16,o.y-d.h-4+Math.sin(a)*4,4,'#ffd23f',a);}
@@ -586,6 +656,11 @@ function drawDesk(){
  if(o.sipA<.05)drawMug(274,184,true);
 }
 function drawOwner(){
+ if(owner.m==='away'||owner.m==='back'){const o=owner;
+  g.fillStyle=CH;rr(134,236,92,112,28);g.fill();g.fillStyle='rgba(255,255,255,.25)';rr(142,242,76,10,5);g.fill();
+  if(o.m==='back'){const u=Math.min(1,1-o.c/(o.c0||1));g.fillStyle='rgba(70,35,25,'+(.12+.3*u)+')';
+   const sx=VX1-20-70*u,sy=150-10*u,sc=.8+.35*u;el(sx,sy,24*sc,27*sc,g.fillStyle);rr(sx-36*sc,sy+22*sc,72*sc,150,30*sc);g.fill();}
+  return;}
  const o=owner,la=o.look,fr=la>.5,wx=Math.max(.14,Math.abs(1-2*la));
  const live=st==='play'||st==='menu'||st==='intro',caught=st==='lose'&&lostCaught;
  const typing=o.m==='type'&&live&&la<.05&&o.fakeT<=0;
@@ -620,6 +695,7 @@ function drawOwner(){
  g.scale(wx,1);
  el(-36,6,6,8,SK);el(36,6,6,8,SK);
  if(fr)headFront(caught,st==='win');else headBack();
+ if(LV[lv].phones){g.strokeStyle='#ff8fb3';g.lineWidth=6;g.lineCap='round';g.beginPath();g.arc(0,-2,40,Math.PI*1.08,Math.PI*1.92);g.stroke();el(-38,4,8.5,13,'#ff8fb3');el(38,4,8.5,13,'#ff8fb3');el(-38,4,4,8,'#ffc4d6');el(38,4,4,8,'#ffc4d6');}
  g.restore();
  // 气泡
  if(st==='win'&&la>.7)for(let i=0;i<3;i++){const a=Math.min(1,(winT-1.5-i*.15)*4);if(a>0){g.globalAlpha=a;txt('?',150+i*30,150-(i===1?14:0)+Math.sin(t*5+i)*3,26+(i===1?6:0),'#ff8a4c','#fff',6);g.globalAlpha=1;}}
@@ -697,7 +773,9 @@ function hud(){
  txt(Math.ceil(time)+' 秒',320,24,15,'#7a4a2e');
  const tg=targets(),n=tg.length,w=n*36+14;pill(180-w/2,44,w,34,'rgba(255,244,232,.94)');
  tg.forEach((o,i)=>{const x=180-w/2+7+18+i*36,y=61;g.save();g.translate(x,y);g.scale(.42,.42);g.globalAlpha=o.fell?1:.32;itemShape(o.k,'calm');g.restore();
-  if(o.fell){ci(x+11,y+9,6.5,'#55b98a');line([x+8,y+9,x+10.5,y+11.5,x+14,y+6.5],'#fff',2);}});
+  if(o.melted){ci(x+11,y+9,6.5,'#ef5d6a');line([x+8.5,y+6.5,x+13.5,y+11.5],'#fff',2);line([x+13.5,y+6.5,x+8.5,y+11.5],'#fff',2);}
+  else if(o.fell){ci(x+11,y+9,6.5,'#55b98a');line([x+8,y+9,x+10.5,y+11.5,x+14,y+6.5],'#fff',2);}});
+ if(boost>0){pill(130,84,100,14,'rgba(255,244,232,.9)');g.fillStyle='#58c46e';rr(134,88,92*boost/6,6,3);g.fill();}
 }
 function drawParts(){
  for(const p of parts){g.globalAlpha=Math.max(0,Math.min(1,p.life/p.max*1.4));
@@ -719,12 +797,13 @@ function draw(){
  g.save();if(shake>0)g.translate(rnd(-1,1)*shake*24,rnd(-1,1)*shake*24);
  if(slowT>0){const z=1+.07*Math.sin(Math.PI*slowT/slowMax);g.translate(fx,fy);g.scale(z,z);g.translate(-fx,-fy);}
  drawRoom();drawDesk();drawOwner();drawTable();
+ for(const o of items)if(o.melted)drawItem(o);
  for(const o of items)if(!o.fell){el(o.x,o.y+IT[o.k].b-1,22,5,'rgba(110,60,20,.2)');if(IT[o.k].bomb){g.strokeStyle='rgba(239,93,106,'+(.35+.25*Math.sin(t*6))+')';g.lineWidth=2.5;g.setLineDash([5,4]);g.beginPath();g.ellipse(o.x,o.y+IT[o.k].b-1,27,8,0,0,7);g.stroke();g.setLineDash([]);}}
  const cb=cat.y+58,behind=o=>!o.fell&&o.y+IT[o.k].b<cb;
  for(const o of items)if(behind(o))drawItem(o);
  drawCat();
  for(const o of items)if(!o.fell&&!behind(o))drawItem(o);
- drawPaws();
+ drawPaws();drawBoost();
  for(const o of items)if(o.fell)drawItem(o);
  drawParts();
  g.restore();
@@ -756,7 +835,7 @@ function makeSticker(kind){
  const Z=2,SZ=220,P=SZ*Z,mk=()=>{const c=document.createElement('canvas');c.width=c.height=P;return c;};
  const fig=mk(),o=g;g=fig.getContext('2d');g.scale(Z,Z);
  g.save();g.translate(100,118);g.scale(.9,.9);
- const m={logo:'normal',win:'happy',caught:'scared',time:'sad',boom:'scared'}[kind];
+ const m={logo:'normal',win:'happy',caught:'scared',time:'sad',boom:'scared',melt:'sad'}[kind];
  catFig(m,{flat:kind==='caught'||kind==='boom'?1:0,puff:kind==='caught'?.6:0,wag:kind==='win'?8:0,pawsUp:kind==='win',gaze:1,sticker:1});
  g.restore();
  if(kind==='win'){heart(34,54,12,'#ff6f9c');heart(188,44,9,'#ff6f9c');star(186,96,10,'#ffd23f',0);star(30,104,7,'#ffd23f',.5);}
@@ -769,7 +848,7 @@ function makeSticker(kind){
  const ol=mk(),l=ol.getContext('2d');for(let i=0;i<24;i++){const a=i/24*6.283;l.drawImage(wh,Math.cos(a)*7*Z,Math.sin(a)*7*Z);}
  const dk=mk(),d=dk.getContext('2d');d.drawImage(ol,0,0);d.globalCompositeOperation='source-in';d.fillStyle='rgba(110,60,30,.22)';d.fillRect(0,0,P,P);
  const out=mk(),c=out.getContext('2d');c.drawImage(dk,0,4*Z);c.drawImage(ol,0,0);c.drawImage(fig,0,0);
- const label={logo:'猫没动',win:'得手喵！',caught:'被抓包了',time:'来不及喵',boom:'炸了喵…'}[kind];
+ const label={logo:'猫没动',win:'得手喵！',caught:'被抓包了',time:'来不及喵',boom:'炸了喵…',melt:'化掉了喵'}[kind];
  c.scale(Z,Z);c.font='900 34px '+FONT;c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  c.strokeStyle='rgba(110,60,30,.22)';c.lineWidth=14;c.strokeText(label,110,205);
  c.strokeStyle='#fff';c.lineWidth=12;c.strokeText(label,110,201);c.fillStyle='#2b1d17';c.fillText(label,110,201);
@@ -782,16 +861,16 @@ function showMenu(){
  clearTimeout(endT);reset(Math.min(lv,LV.length-1));st='menu';
  card.innerHTML='<h1 class="sr">猫没动</h1><div class="stk logo"></div>'+
  '<p class="how">按住桌上的东西，猫会跑过去推；<b>松手爪子马上收回</b>。主人一停手、耸肩，就是要回头了。他看过来时爪子还伸着，就算被抓包。推下越多星星越多，全部推下才有三颗星。</p>'+
- '<div class="lvs">'+LV.map((L,i)=>{const lock=!unlocked(i),s=prog[i]||0;
-  return '<button class="lv'+(lock?' lock':'')+'" data-lv="'+i+'"'+(lock?' disabled':'')+'><span class="n">'+(lock?'🔒':(i+1))+'</span><span class="nm">'+L.name+'<small>'+(lock?'先通过上一关':L.sub)+'</small></span><span class="st">'+'<span>'+'★'.repeat(s)+'<i>'+'★'.repeat(3-s)+'</i></span>'+(recTxt(i)?'<small>'+recTxt(i)+'</small>':'')+'</span></button>';}).join('')+'</div>';
+ '<div class="grid">'+LV.map((L,i)=>{const lock=!unlocked(i),st_=prog[i]||0,nx=!lock&&!st_;
+  return '<button class="lt'+(lock?' lock':'')+(nx?' nx':'')+'" data-lv="'+i+'"'+(lock?' disabled':'')+' aria-label="第'+(i+1)+'关 '+L.name+'"><b>'+(lock?'🔒':(i+1))+'</b><span>'+'★'.repeat(st_)+'<i>'+'★'.repeat(3-st_)+'</i></span></button>';}).join('')+'</div>';
  card.querySelector('.stk').appendChild(makeSticker('logo'));
  ov.hidden=false;ov.scrollTop=0;
 }
 function showResult(kind){
  const L=LV[lv],R=result,isWin=kind==='win',lastLv=lv===LV.length-1,stars=R.stars;
- const title=isWin?(lastLv?'全部通关！':'大成功！'):kind==='caught'?'被抓包了！':kind==='boom'?'炸了！':'时间到！';
+ const title=isWin?(lastLv?'全部通关！':'大成功！'):kind==='caught'?'被抓包了！':kind==='boom'?'炸了！':kind==='melt'?'化掉了！':'时间到！';
  const got='推下 '+R.n+'/'+R.N+' 件';
- const msg=isWin?got+'，用时 '+R.used+' 秒。':kind==='boom'?got+'。炸弹掉下去了，主人马上回头。':kind==='caught'?got+'。他回头时猫爪还伸着，看到他停手、耸肩就要松手。':got+'，时间不够了。';
+ const msg=isWin?got+'，用时 '+R.used+' 秒。':kind==='boom'?got+'。炸弹掉下去了，主人马上回头。':kind==='melt'?got+'。冰淇淋化掉了，先推它会更好。':kind==='caught'?got+'。他回头时猫爪还伸着，看到他停手、耸肩就要松手。':got+'，时间不够了。';
  const best=rec[lv],bestTxt=best.n?('最佳纪录：'+(best.tm?'全清，用时 '+best.tm+' 秒':best.n+'/'+R.N+' 件')):'';
  const canNext=!lastLv&&unlocked(lv+1);
  card.innerHTML='<h1>'+title+'</h1>'+(R.isNew?'<div class="nr">新纪录！</div>':'')+
