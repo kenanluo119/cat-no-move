@@ -1,0 +1,49 @@
+NOT ME, MEOW – CrazyGames submission info
+================================================
+
+Game title
+Not Me, Meow
+
+Short description
+Push everything off the table while your owner isn't looking. Let go the moment he turns around!
+
+Full description
+Your owner is busy at his computer. The desk is full of things. You are a cat.
+Hold an item and the cat paws it toward the edge. Let go and the paws pull back.
+When he stops typing and shrugs, he is about to turn around. If your paw is still out when he looks, you're busted.
+
+30 handmade levels, each adding a new twist:
+- a heavy cactus that takes a long push
+- slippery ice that keeps sliding after you let go
+- a yarn ball that rolls every which way
+- bombs on the edge that you must NOT knock off
+- glass that shatters loudly and makes him look
+- melting ice cream you have to push first
+- a toy mouse that runs around until you hold it
+- catnip that makes the cat push super fast
+- an owner who drinks coffee, takes calls, fakes you out, leaves the room and wears headphones
+
+Push everything off for 3 stars and beat your best time on every level.
+
+Controls
+Mouse: press and hold the left button on an item to push it. Release to pull the paws back.
+Touch: press and hold an item. Lift your finger to pull the paws back.
+Tip: press the side of an item away from a bomb, so the cat's paws don't knock the bomb off.
+
+Tags (suggestions)
+cat, casual, funny, cute, timing, physics, pet, 2D
+
+Orientation
+Portrait (also plays on desktop with the room filling the sides)
+
+Devices
+Desktop and mobile (mouse and touch)
+
+Data / Progress Save
+The game saves stars, records and seen tutorials. It uses the CrazyGames Data module when available.
+Turn ON the "Progress Save" toggle in the submission flow.
+
+Files
+index.html  (single index.html, about 190 KB, no external files except the CrazyGames SDK)
+cover_landscape_1920x1080.png / cover_portrait_800x1200.png / cover_square_800x800.png
+trailer_portrait_720x1280.mp4 (35 s gameplay, no sound)
