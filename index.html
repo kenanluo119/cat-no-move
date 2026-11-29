@@ -313,7 +313,6 @@ function ownerNext(){
 }
 function nearMiss(){A.phew();
  const first=!seen.includes('near');if(first){seen.push('near');try{localStorage.setItem('cnm-seen',JSON.stringify(seen))}catch(_){}}
- parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:1.1,max:1.1,txt:'好险！',c:'#55b98a',size:36});
  parts.push({kind:'text',x:cat.x+46,y:cat.y-96,vx:0,vy:-20,g:0,life:1.2,max:1.2,txt:'呼…',size:18,c:'#fff'});phewT=1.2;}
 function checkLeft(){if(st==='play'&&!targets().some(o=>!o.fell)&&fallN<targets().length)lose('melt');}
 function lose(kind){if(st!=='play')return;st='lose';const c=kind==='caught'||kind==='boom';lostCaught=c;if(kind!=='caught')hold=null;
