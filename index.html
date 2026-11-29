@@ -284,8 +284,7 @@ function startLv(i){reset(i);ov.hidden=true;A.init();
   if(it)intro.push({k,x:it.x,y:it.y-6,r:40,txt:HINTS[k]});
   else if(L[k])intro.push({k,x:180,y:220,r:78,txt:HINTS[k]});}
  if(intro.length){st='intro';}else go();}
-function go(){st='play';A.begin();
- parts.push({kind:'big',x:180,y:262,vx:0,vy:0,g:0,life:1.6,max:1.6,txt:'第'+(lv+1)+'关',sub:LV[lv].name,c:'#ff8a4c',size:46});}
+function go(){st='play';A.begin();}
 function nextIntro(){const h=intro[introI];if(h&&!seen.includes(h.k)){seen.push(h.k);try{localStorage.setItem('cnm-seen',JSON.stringify(seen))}catch(_){}}
  introI++;A.grab();if(introI>=intro.length)go();}
 function setO(m,c){const o=owner;o.m=m;o.c=c;o.c0=c;A.mode(m==='warn'||m==='back'?'warn':m==='look'?'look':'type');if(m==='away'||m==='back')A.steps();
@@ -314,7 +313,7 @@ function ownerNext(){
 }
 function nearMiss(){A.phew();
  const first=!seen.includes('near');if(first){seen.push('near');try{localStorage.setItem('cnm-seen',JSON.stringify(seen))}catch(_){}}
- parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:first?2.2:1.2,max:first?2.2:1.2,txt:'好险！',c:'#55b98a',size:42,sub:first?'他一停手、耸肩，就赶紧松手':''});
+ parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:1.1,max:1.1,txt:'好险！',c:'#55b98a',size:36});
  parts.push({kind:'text',x:cat.x+46,y:cat.y-96,vx:0,vy:-20,g:0,life:1.2,max:1.2,txt:'呼…',size:18,c:'#fff'});phewT=1.2;}
 function checkLeft(){if(st==='play'&&!targets().some(o=>!o.fell)&&fallN<targets().length)lose('melt');}
 function lose(kind){if(st!=='play')return;st='lose';const c=kind==='caught'||kind==='boom';lostCaught=c;if(kind!=='caught')hold=null;
@@ -331,15 +330,13 @@ function fall(o){
  for(let i=0;i<6;i++)parts.push({kind:'heart',x:cat.x+rnd(-30,30),y:cat.y-70,vx:rnd(-40,40),vy:rnd(-150,-70),g:0,life:rnd(1,1.5),max:1.5,r:rnd(7,11),c:'#ff6f9c'});
  parts.push({kind:'text',x:cat.x,y:cat.y-112,vx:0,vy:-30,g:0,life:1.3,max:1.3,txt:d.heavy?'终于！':['喵~！','好耶喵！','嘿嘿~','再来一个！'][Math.floor(Math.random()*4)],size:21});
  if(t-lastFall<3.5)combo++;else combo=1;lastFall=t;
- if(combo>=2){parts.push({kind:'big',x:180,y:330,vx:0,vy:0,g:0,life:1.1,max:1.1,txt:'连击 ×'+combo+'！',c:'#ff6f9c',size:34});A.combo(combo);}
- if(rec[lv].n>0&&fallN===rec[lv].n+1&&fallN<targets().length)parts.push({kind:'big',x:180,y:200,vx:0,vy:0,g:0,life:1.2,max:1.2,txt:'新纪录！',c:'#7fbfff',size:30});
+ if(combo>=2)A.combo(combo);
  if(fallN>=targets().length)win();else checkLeft();
 }
 function boom(o){
  o.fell=1;o.gone=1;hold=null;shake=.7;A.boom();flash=1;
  for(let i=0;i<26;i++){const a=rnd(0,6.28),v=rnd(80,320);parts.push({kind:'star',x:o.x,y:EDGE,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120,g:500,life:rnd(.6,1.1),max:1.1,r:rnd(5,11),c:['#ffd23f','#ff9a3c','#ff5a5f'][i%3]});}
  for(let i=0;i<10;i++)parts.push({kind:'dust',x:o.x+rnd(-30,30),y:EDGE-10+rnd(-20,10),vx:rnd(-60,60),vy:rnd(-90,-20),g:0,life:1.2,max:1.2,r:rnd(10,18),c:'#8a8590'});
- parts.push({kind:'big',x:o.x<180?150:210,y:EDGE-70,vx:0,vy:-20,g:0,life:1.4,max:1.4,txt:'轰！',c:'#ff5a5f',size:56});
  owner.fakeT=0;setO('look',9);lose('boom');}
 
 // ===================== 输入 =====================
@@ -387,7 +384,6 @@ function update(dt){
    if(o.c<=0)ownerNext();
    boost=Math.max(0,boost-dt);
    if(hold&&!hold.fell&&IT[hold.k].bonus&&arrived&&o.m!=='look'){const c=hold;c.fell=1;c.gone=1;hold=null;boost=6;happy=1;A.combo(4);
-    parts.push({kind:'big',x:180,y:300,vx:0,vy:0,g:0,life:1.3,max:1.3,txt:'猫薄荷！',c:'#58c46e',size:38,sub:'6 秒内推得飞快'});
     for(let i=0;i<14;i++){const a=rnd(0,6.28),v=rnd(60,160);parts.push({kind:'star',x:cat.x,y:cat.y-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,life:.8,max:.8,r:rnd(4,8),c:'#7fe08f'});}}
    for(const it of items)if(!it.fell&&IT[it.k].melt){it.mt-=dt;if(it.mt<=0){it.fell=1;it.gone=1;it.melted=1;if(hold===it)hold=null;A.squish();
     parts.push({kind:'text',x:it.x,y:it.y-30,vx:0,vy:-25,g:0,life:1,max:1,txt:'化了…',size:16,c:'#ffd6e4'});checkLeft();}}
@@ -407,7 +403,7 @@ function update(dt){
  }
  if(st==='win'){const w0=winT;winT+=dt;happy=winT<1.4?2:0;
   if(w0<1.4&&winT>=1.4){owner.m='look';owner.c=9;A.huh();}
-  if(w0<2.1&&winT>=2.1){parts.push({kind:'stamp',x:180,y:272,vx:0,vy:0,g:0,life:1.6,max:1.6,txt:'猫没动'});A.thud();shake=.2;}if(winT<1.9)for(let i=0;i<3;i++)parts.push({kind:'conf',x:rnd(VX0,VX1),y:VY0-10,vx:rnd(-30,30),vy:rnd(90,210),g:0,life:3,max:3,r:rnd(4,7),c:['#ff6f9c','#ffd23f','#7fd9b8','#8fb8ff','#ff9a3c'][Math.floor(Math.random()*5)]});}
+  if(winT<1.9)for(let i=0;i<3;i++)parts.push({kind:'conf',x:rnd(VX0,VX1),y:VY0-10,vx:rnd(-30,30),vy:rnd(90,210),g:0,life:3,max:3,r:rnd(4,7),c:['#ff6f9c','#ffd23f','#7fd9b8','#8fb8ff','#ff9a3c'][Math.floor(Math.random()*5)]});}
  else happy=Math.max(0,happy-dt);
  shake=Math.max(0,shake-dt);
  flash=Math.max(0,flash-dt*2.5);
@@ -699,8 +695,8 @@ function drawOwner(){
  g.restore();
  // 气泡
  if(st==='win'&&la>.7)for(let i=0;i<3;i++){const a=Math.min(1,(winT-1.5-i*.15)*4);if(a>0){g.globalAlpha=a;txt('?',150+i*30,150-(i===1?14:0)+Math.sin(t*5+i)*3,26+(i===1?6:0),'#ff8a4c','#fff',6);g.globalAlpha=1;}}
- if(o.m==='phone'&&st==='play')bubble(104,150,['喂？','嗯嗯','哈哈哈','对对对'][Math.floor(t/1.3)%4],'#4a2c1e',1);
- else if(o.sipA>.8)txt('咕噜',246,170+Math.sin(t*8)*2,13,'#fff','#4a2c1e',4);
+ if(false)bubble(104,150,['喂？','嗯嗯','哈哈哈','对对对'][Math.floor(t/1.3)%4],'#4a2c1e',1);
+ else if(false)txt('咕噜',246,170+Math.sin(t*8)*2,13,'#fff','#4a2c1e',4);
 }
 function spikes(){for(const[x,h,w]of[[-24,12,9],[-12,17,10],[1,19,10],[14,16,10],[26,11,8]])tri(x-w/2,-30,x+1,-34-h,x+w/2,-30,HR);}
 function headBack(){
@@ -783,7 +779,7 @@ function drawParts(){
   else if(p.kind==='star')star(p.x,p.y,p.r,p.c,p.life*6);
   else if(p.kind==='dust')ci(p.x,p.y,p.r+(p.max-p.life)*14,p.c||'#e9dcc8');
   else if(p.kind==='conf'){g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.life*5);g.fillRect(-p.r/2,-p.r*.8,p.r,p.r*1.6);g.restore();}
-  else if(p.kind==='text')txt(p.txt,p.x,p.y,p.size||20,p.c||'#fff','#5a2a4a',5);
+  else if(p.kind==='text'&&false)txt(p.txt,p.x,p.y,p.size||20,p.c||'#fff','#5a2a4a',5);
   else if(p.kind==='stamp'){const u=1-p.life/p.max,sc=u<.1?2.2-1.2*ease(u/.1):1;g.globalAlpha=Math.min(1,p.life/.3);g.save();g.translate(p.x,p.y);g.scale(sc,sc);g.rotate(-.12);
    g.strokeStyle='#ef5d6a';g.lineWidth=5;rr(-86,-36,172,72,14);g.stroke();txt(p.txt,0,2,50,'#ef5d6a','#fff',10);g.restore();}
   else if(p.kind==='big'){g.globalAlpha=Math.min(1,p.life/.3);const u=1-p.life/p.max,sc=u<.14?ease(u/.14)*1.15:1+Math.sin(t*6)*.02;
