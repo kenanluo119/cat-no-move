@@ -292,7 +292,9 @@ function loadSave(){
  try{seen=JSON.parse(sget('cnm-seen')||'[]')||[]}catch(_){seen=[]}
  try{const r=JSON.parse(sget('cnm-rec')||'null');if(Array.isArray(r))rec=LV.map((_,i)=>({n:+(r[i]&&r[i].n)||0,tm:+(r[i]&&r[i].tm)||0}));}catch(_){}
  try{const p=JSON.parse(sget('cnm-prog')||'null');if(Array.isArray(p))prog=LV.map((_,i)=>+p[i]||0);}catch(_){}
- const lg=sget('cnm-lang');lang=lg==='zh'||lg==='en'?lg:(BUILD==='cg'?'en':((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'));
+ const lg=sget('cnm-lang');let loc='';try{loc=(CG.ok&&CG.sdk.user&&CG.sdk.user.systemInfo&&CG.sdk.user.systemInfo.locale)||''}catch(_){}
+ if(!loc&&BUILD!=='cg')loc=navigator.language||'';
+ lang=lg==='zh'||lg==='en'?lg:(String(loc).toLowerCase().startsWith('zh')?'zh':'en');
  document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title=T().title;}
 const saveSeen=()=>sset('cnm-seen',JSON.stringify(seen));
 function saveProg(){sset('cnm-prog',JSON.stringify(prog));sset('cnm-rec',JSON.stringify(rec));}
