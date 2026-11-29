@@ -385,7 +385,7 @@ function update(dt){
    if(hold&&!hold.fell&&IT[hold.k].bonus&&arrived&&o.m!=='look'){const c=hold;c.fell=1;c.gone=1;hold=null;boost=6;happy=1;A.combo(4);
     for(let i=0;i<14;i++){const a=rnd(0,6.28),v=rnd(60,160);parts.push({kind:'star',x:cat.x,y:cat.y-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:0,life:.8,max:.8,r:rnd(4,8),c:'#7fe08f'});}}
    for(const it of items)if(!it.fell&&IT[it.k].melt){it.mt-=dt;if(it.mt<=0){it.fell=1;it.gone=1;it.melted=1;if(hold===it)hold=null;A.squish();
-    parts.push({kind:'text',x:it.x,y:it.y-30,vx:0,vy:-25,g:0,life:1,max:1,txt:'化了…',size:16,c:'#ffd6e4'});checkLeft();}}
+checkLeft();}}
    if(o.m==='look'&&hold)lose('caught');
    else if(pushing&&hold&&!hold.fell&&e>=1){const d=IT[hold.k];
     if(d.heavy){hold.pt=(hold.pt||0)+dt;strain=1;
@@ -432,7 +432,7 @@ function update(dt){
  for(const it of live)if(st==='play'&&it.y>EDGE)fall(it);
  for(const it of items){
   const d=IT[it.k];if(it.gone)continue;
-  if(!it.fell){if(it.y>EDGE-28&&it.y>it.y0+5&&!it.yell){it.yell=1;parts.push({kind:'text',x:it.x,y:it.y-d.h-12,vx:0,vy:-25,g:0,life:.9,max:.9,txt:d.bomb?'别别别！':'啊啊啊',size:14,c:'#fff'});A.squeak();}continue;}
+  if(!it.fell){if(it.y>EDGE-28&&it.y>it.y0+5&&!it.yell){it.yell=1;A.squeak();}continue;}
   if(!it.ground){
    it.vy+=1500*dt;it.y+=it.vy*dt;it.x+=it.vx*dt;it.rot+=it.vr*dt;
    if(it.y>REST){it.y=REST;
@@ -778,7 +778,7 @@ function drawParts(){
   else if(p.kind==='star')star(p.x,p.y,p.r,p.c,p.life*6);
   else if(p.kind==='dust')ci(p.x,p.y,p.r+(p.max-p.life)*14,p.c||'#e9dcc8');
   else if(p.kind==='conf'){g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.life*5);g.fillRect(-p.r/2,-p.r*.8,p.r,p.r*1.6);g.restore();}
-  else if(p.kind==='text'&&false)txt(p.txt,p.x,p.y,p.size||20,p.c||'#fff','#5a2a4a',5);
+  else if(p.kind==='text')txt(p.txt,p.x,p.y,p.size||20,p.c||'#fff','#5a2a4a',5);
   else if(p.kind==='stamp'){const u=1-p.life/p.max,sc=u<.1?2.2-1.2*ease(u/.1):1;g.globalAlpha=Math.min(1,p.life/.3);g.save();g.translate(p.x,p.y);g.scale(sc,sc);g.rotate(-.12);
    g.strokeStyle='#ef5d6a';g.lineWidth=5;rr(-86,-36,172,72,14);g.stroke();txt(p.txt,0,2,50,'#ef5d6a','#fff',10);g.restore();}
   else if(p.kind==='big'){g.globalAlpha=Math.min(1,p.life/.3);const u=1-p.life/p.max,sc=u<.14?ease(u/.14)*1.15:1+Math.sin(t*6)*.02;
